@@ -1,0 +1,46 @@
+[Script Info]
+Title: AI Newsroom Vertical Subtitles
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.601
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: NewsSubtitles,Noto Sans Devanagari,65,&H0047E0FD&,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,2,2,65,65,1690,1
+Style: HeadlineText,Noto Sans Devanagari,58,&H0000D7FF&,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,2,2,8,44,44,15,1
+Style: BreakingTag,Noto Sans Devanagari,36,&H00FFFFFF,&H000000FF,&H00000000,&H001515D0,-1,0,0,0,100,100,0,0,3,4,0,8,44,44,15,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:44.00,BreakingTag,,0,0,0,,{\an8\pos(540,50)}BREAKING
+Dialogue: 1,0:00:00.00,0:00:44.00,HeadlineText,,0,0,0,,{\an8\pos(540,120)}असम बस-ट्रक भीषण टक्कर: 26 की मौत: PM मोदी ने किया 2-2 लाख मुआवजे का ऐलान
+Dialogue: 0,0:00:00.00,0:00:01.66,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}असम के काजीरंगा में
+Dialogue: 0,0:00:01.66,0:00:03.33,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}एक दर्दनाक सड़क हादसे
+Dialogue: 0,0:00:03.33,0:00:05.00,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}में 26 लोगों की
+Dialogue: 0,0:00:05.00,0:00:06.66,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}जान चली गई और
+Dialogue: 0,0:00:06.66,0:00:08.33,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}20 से ज्यादा लोग
+Dialogue: 0,0:00:08.33,0:00:10.00,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}घायल हैं
+Dialogue: 0,0:00:10.00,0:00:11.71,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}काजीरंगा क्षेत्र में बस
+Dialogue: 0,0:00:11.71,0:00:13.42,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}और ट्रक के बीच
+Dialogue: 0,0:00:13.42,0:00:15.14,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}भीषण टक्कर हो गई
+Dialogue: 0,0:00:15.14,0:00:16.85,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}शुरुआती जांच में हादसे
+Dialogue: 0,0:00:16.85,0:00:18.57,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}की बड़ी वजह ओवरस्पीडिंग
+Dialogue: 0,0:00:18.57,0:00:20.28,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}और ओवरलोडिंग बताई जा
+Dialogue: 0,0:00:20.28,0:00:22.00,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}रही है
+Dialogue: 0,0:00:22.00,0:00:23.44,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}पीएम नरेंद्र मोदी ने
+Dialogue: 0,0:00:23.44,0:00:24.88,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}मृतकों के परिजनों को
+Dialogue: 0,0:00:24.88,0:00:26.33,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}2-2 लाख रुपये के
+Dialogue: 0,0:00:26.33,0:00:27.77,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}मुआवजे का ऐलान किया
+Dialogue: 0,0:00:27.77,0:00:29.22,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}है
+Dialogue: 0,0:00:29.22,0:00:30.66,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}लेकिन सवाल यह है
+Dialogue: 0,0:00:30.66,0:00:32.11,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}कि कब रुकेंगी ओवरस्पीडिंग
+Dialogue: 0,0:00:32.11,0:00:33.55,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}से होने वाली ये
+Dialogue: 0,0:00:33.55,0:00:35.00,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}मौतें
+Dialogue: 0,0:00:35.00,0:00:36.79,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}यातायात नियमों के पालन
+Dialogue: 0,0:00:36.79,0:00:38.59,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}पर अपनी राय कमेंट्स
+Dialogue: 0,0:00:38.60,0:00:40.39,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}में दें और देश-दुनिया
+Dialogue: 0,0:00:40.39,0:00:42.19,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}की अहम खबरों के
+Dialogue: 0,0:00:42.20,0:00:44.00,NewsSubtitles,,0,0,0,,{\an5\pos(486,230)}लिए हमें सब्सक्राइब करें

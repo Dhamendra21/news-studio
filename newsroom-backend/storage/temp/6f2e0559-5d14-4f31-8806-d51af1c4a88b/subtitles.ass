@@ -1,0 +1,31 @@
+[Script Info]
+Title: AI Newsroom Vertical Subtitles
+ScriptType: v4.00+
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.601
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: NewsSubtitles,Noto Sans Devanagari,86,&H00FFFFFF&,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,5,3,2,65,65,1478,1
+Style: HeadlineText,Noto Sans Devanagari,93,&H0000D7FF&,&H000000FF,&H00000000,&H80000000,-1,0,0,0,100,100,0,0,1,3,2,8,44,44,15,1
+Style: BreakingTag,Noto Sans Devanagari,45,&H00FFFFFF,&H000000FF,&H00000000,&H001515D0,-1,0,0,0,100,100,0,0,3,4,0,8,44,44,15,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 1,0:00:00.00,0:00:47.00,HeadlineText,,0,0,0,,{\an8\pos(540,12)}दिल्ली में सस्ता हुआ सोना-चांदी! चांदी\Nमें ₹3500 की भारी गिरावट
+Dialogue: 0,0:00:00.00,0:00:03.33,NewsSubtitles,,0,0,0,,{\an5\pos(540,555)}दिल्ली के सर्राफा बाजार\Nमें चांदी के दाम
+Dialogue: 0,0:00:03.33,0:00:06.66,NewsSubtitles,,0,0,0,,{\an5\pos(540,555)}3,500 रुपये प्रति किलोग्राम\Nतक गिर गए हैं
+Dialogue: 0,0:00:06.66,0:00:10.00,NewsSubtitles,,0,0,0,,{\an5\pos(540,555)}और सोने में भी\Nनरमी जारी है
+Dialogue: 0,0:00:10.00,0:00:13.50,NewsSubtitles,,0,0,0,,{\an5\pos(540,555)}ताजा आंकड़ों के मुताबिक,\Nदिल्ली में 24 कैरेट
+Dialogue: 0,0:00:13.50,0:00:17.00,NewsSubtitles,,0,0,0,,{\an5\pos(540,555)}सोना अब 1.39 लाख\Nरुपये के स्तर पर
+Dialogue: 0,0:00:17.00,0:00:20.50,NewsSubtitles,,0,0,0,,{\an5\pos(540,555)}कारोबार कर रहा है,\Nजिससे आम खरीदारों को
+Dialogue: 0,0:00:20.50,0:00:24.00,NewsSubtitles,,0,0,0,,{\an5\pos(540,555)}सीधी राहत मिली है
+Dialogue: 0,0:00:24.00,0:00:27.25,NewsSubtitles,,0,0,0,,{\an5\pos(540,555)}शादियों के सीजन में\Nलोग इसे खरीदारी का
+Dialogue: 0,0:00:27.25,0:00:30.50,NewsSubtitles,,0,0,0,,{\an5\pos(540,555)}सही मौका मान रहे हैं,
+Dialogue: 0,0:00:30.50,0:00:33.75,NewsSubtitles,,0,0,0,,{\an5\pos(540,555)}लेकिन विश्लेषकों का कहना\Nहै कि अंतरराष्ट्रीय कारणों
+Dialogue: 0,0:00:33.75,0:00:37.00,NewsSubtitles,,0,0,0,,{\an5\pos(540,555)}से गिरावट आगे भी\Nजारी रह सकती है
+Dialogue: 0,0:00:37.00,0:00:42.00,NewsSubtitles,,0,0,0,,{\an5\pos(540,555)}क्या आप अभी खरीदारी करेंगे या\Nऔर गिरावट का इंतजार करेंगे
+Dialogue: 0,0:00:42.00,0:00:47.00,NewsSubtitles,,0,0,0,,{\an5\pos(540,555)}कमेंट्स में बताएं और सटीक\Nअपडेट्स के लिए सब्सक्राइब करें
