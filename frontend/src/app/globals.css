@@ -1,0 +1,71 @@
+@import url('https://fonts.googleapis.com/css2?family=Gotu&family=Noto+Sans+Devanagari:wght@400;600;700;800;900&family=Poppins:wght@400;600;700;800;900&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap');
+@import "tailwindcss";
+
+:root {
+  /* Editorial Brand Scheme: Charcoal + News Orange (#FF5A36) */
+  --bg-dark: #171719;
+  --sidebar-dark: #202124;
+  --card-dark: #292A2E;
+  --border-dark: #3B3B3F;
+  --text-dark: #F7F4EF;
+  --text-muted-dark: #AAA5A0;
+
+  --bg-light: #F7F4EF;
+  --sidebar-light: #FFFFFF;
+  --card-light: #FFFFFF;
+  --border-light: #E7E1D9;
+  --text-light: #202124;
+  --text-muted-light: #68635F;
+
+  --accent-orange: #FF5A36;
+  --accent-orange-hover: #E44825;
+
+  --font-manrope: "Manrope", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-inter: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+html.dark {
+  --bg-current: var(--bg-dark);
+  --sidebar-current: var(--sidebar-dark);
+  --card-current: var(--card-dark);
+  --border-current: var(--border-dark);
+  --text-current: var(--text-dark);
+  --text-muted-current: var(--text-muted-dark);
+}
+
+html.light {
+  --bg-current: var(--bg-light);
+  --sidebar-current: var(--sidebar-light);
+  --card-current: var(--card-light);
+  --border-current: var(--border-light);
+  --text-current: var(--text-light);
+  --text-muted-current: var(--text-muted-light);
+}
+
+body {
+  background-color: var(--bg-current, #171719);
+  color: var(--text-current, #F7F4EF);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-manrope), sans-serif;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 90, 54, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 90, 54, 0.45);
+}
