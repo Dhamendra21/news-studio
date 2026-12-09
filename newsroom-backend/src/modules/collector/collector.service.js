@@ -2,6 +2,7 @@
 import dns from "node:dns/promises";
 import net from "node:net";
 
+import { env } from "../../config/env.js";
 import Source from "../sources/source.model.js";
 import CollectionLog from "./collection-log.model.js";
 
@@ -305,11 +306,15 @@ export const collectFromSource = async (sourceId) => {
         fetchedCount: 0,
         newCount: 0,
         duplicateCount: 0,
+        skippedOldCount: 0,
         failedCount: 0,
         status: "SUCCESS",
         error: null,
         itemErrors: [],
     };
+
+    const retentionHours = Number(env.ARTICLE_RETENTION_HOURS) || 48;
+    const cutoffMs = Date.now() - retentionHours * 60 * 60 * 1000;
 
     try {
         const xml = await fetchFeedXml(source.feedUrl);
@@ -319,6 +324,18 @@ export const collectFromSource = async (sourceId) => {
 
         for (const item of feed.items) {
             try {
+                const rawPublishedAt = item.isoDate || item.pubDate || null;
+                if (rawPublishedAt) {
+                    const parsedPubDate = new Date(rawPublishedAt);
+                    if (
+                        !Number.isNaN(parsedPubDate.getTime()) &&
+                        parsedPubDate.getTime() < cutoffMs
+                    ) {
+                        result.skippedOldCount++;
+                        continue;
+                    }
+                }
+
                 const title = item.title?.trim();
                 const originalUrl = getSafeArticleUrl(item);
 

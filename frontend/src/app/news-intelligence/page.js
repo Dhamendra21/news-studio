@@ -9,6 +9,7 @@ import {
   useGetArticlesQuery,
   useUpdateArticleStatusMutation,
   useSummarizeArticleMutation,
+  useCleanupOldArticlesMutation,
 } from "@/services/api/endpoints/articlesApi";
 import { useRunCollectorAllMutation } from "@/services/api/endpoints/collectorApi";
 import {
@@ -17,6 +18,7 @@ import {
   Sparkles,
   ExternalLink,
   RefreshCw,
+  Trash2,
   Eye,
   CheckCircle2,
   Clock,
@@ -66,6 +68,11 @@ export default function NewsIntelligencePage() {
   const [summarizeArticleTrigger, { isLoading: isSummarizing }] =
     useSummarizeArticleMutation();
 
+  const [cleanupOldArticlesTrigger, { isLoading: isCleaningUp }] =
+    useCleanupOldArticlesMutation();
+
+  const [cleanupNotice, setCleanupNotice] = useState(null);
+
   const articlesList = articlesResponse?.articles || [];
   const pagination = articlesResponse?.pagination || {};
 
@@ -75,6 +82,51 @@ export default function NewsIntelligencePage() {
       refetch();
     } catch (e) {
       console.warn("Manual collection failed:", e);
+    }
+  };
+
+  const handleCleanupOldArticles = async () => {
+    setCleanupNotice(null);
+    try {
+      const previewRes = await cleanupOldArticlesTrigger({
+        maxAgeHours: 48,
+        dryRun: true,
+      }).unwrap();
+      const preview = previewRes?.data || {};
+
+      if (!preview.deletableCount) {
+        setCleanupNotice({
+          type: "info",
+          text:
+            preview.protectedCount > 0
+              ? `No deletable articles older than 48h (${preview.protectedCount} protected approved/referenced kept).`
+              : "No articles older than 48 hours found to clean up.",
+        });
+        return;
+      }
+
+      const confirmed = window.confirm(
+        `Delete ${preview.deletableCount} articles older than 48 hours?\n(${preview.protectedCount} approved/referenced articles will be kept.)`
+      );
+      if (!confirmed) return;
+
+      const execRes = await cleanupOldArticlesTrigger({
+        maxAgeHours: 48,
+        dryRun: false,
+      }).unwrap();
+      const result = execRes?.data || {};
+
+      setCleanupNotice({
+        type: "success",
+        text: `Cleaned up ${result.deletedCount || 0} old articles (${result.protectedCount || 0} protected kept).`,
+      });
+      setPage(1);
+      refetch();
+    } catch (e) {
+      setCleanupNotice({
+        type: "error",
+        text: `Cleanup failed: ${e?.data?.message || e.message}`,
+      });
     }
   };
 
@@ -109,6 +161,15 @@ export default function NewsIntelligencePage() {
 
         <div className="flex items-center gap-3">
           <button
+            onClick={handleCleanupOldArticles}
+            disabled={isCleaningUp}
+            className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#292A2E] hover:bg-[#34353A] border border-[#3B3B3F] text-xs font-semibold text-[#F7F4EF] transition-colors disabled:opacity-50"
+          >
+            <Trash2 className="w-3.5 h-3.5 text-[#FF5A36]" />
+            {isCleaningUp ? "Cleaning..." : "Cleanup >48h"}
+          </button>
+
+          <button
             onClick={handleManualCollect}
             disabled={isCollecting}
             className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#292A2E] hover:bg-[#34353A] border border-[#3B3B3F] text-xs font-semibold text-[#F7F4EF] transition-colors disabled:opacity-50"
@@ -122,6 +183,26 @@ export default function NewsIntelligencePage() {
           </button>
         </div>
       </div>
+
+      {cleanupNotice && (
+        <div
+          className={`mb-4 px-4 py-2.5 rounded-xl border text-xs flex items-center justify-between ${
+            cleanupNotice.type === "error"
+              ? "bg-red-500/10 border-red-500/30 text-red-300"
+              : cleanupNotice.type === "success"
+              ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+              : "bg-[#202124] border-[#3B3B3F] text-[#AAA5A0]"
+          }`}
+        >
+          <span>{cleanupNotice.text}</span>
+          <button
+            onClick={() => setCleanupNotice(null)}
+            className="ml-4 text-[11px] opacity-75 hover:opacity-100"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
 
       {/* Filter and Search Bar */}
       <div className="bg-[#202124] border border-[#3B3B3F] rounded-xl p-4 mb-6 flex flex-col md:flex-row gap-4 items-center justify-between">

@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import Article from "./article.model.js";
 import { articleQuerySchema } from "./article.validation.js";
+import { cleanupOldArticles } from "./article.service.js";
 
 export const getArticles = async (req, res) => {
   const parsed = articleQuerySchema.safeParse(req.query);
@@ -117,5 +118,22 @@ export const updateArticleStatus = async (req, res) => {
     success: true,
     message: "Article status updated successfully",
     data: article,
+  });
+};
+
+export const cleanupArticlesController = async (req, res) => {
+  const { maxAgeHours, dryRun } = req.body || {};
+
+  const result = await cleanupOldArticles({
+    maxAgeHours,
+    dryRun,
+  });
+
+  return res.status(200).json({
+    success: true,
+    message: dryRun
+      ? `Dry run complete: ${result.deletableCount} articles eligible for cleanup`
+      : `Cleaned up ${result.deletedCount} articles older than ${result.maxAgeHours} hours`,
+    data: result,
   });
 };

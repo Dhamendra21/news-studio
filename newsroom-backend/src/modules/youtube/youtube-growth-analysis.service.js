@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { generateAIText } from "../ai/ai.service.js";
+import { dispatchAITask, TASK_TYPES } from "../ai/ai-gateway.service.js";
 import { getGrowthIntelligenceData } from "./youtube-growth-intelligence.service.js";
 
 // Supporting metric with explicit period and source
@@ -296,7 +296,11 @@ export const analyzeChannelGrowth = async ({
   });
 
   const prompt = buildGrowthPrompt(growthData);
-  const aiResult = await generateAIText(prompt);
+  const aiResult = await dispatchAITask({
+    taskType: TASK_TYPES.COMPLEX_REASONING,
+    prompt,
+    format: "json",
+  });
 
   let structuredAnalysis = null;
 

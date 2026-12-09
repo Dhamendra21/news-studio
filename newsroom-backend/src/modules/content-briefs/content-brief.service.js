@@ -1,6 +1,6 @@
 import ContentBrief from "./content-brief.model.js";
 import { getResearchReportByTopicId } from "../research/research.service.js";
-import { generateAIText } from "../ai/ai.service.js";
+import { dispatchAITask, TASK_TYPES } from "../ai/ai-gateway.service.js";
 
 const cleanAndParseJSON = (text) => {
   if (!text) return null;
@@ -99,7 +99,11 @@ Respond with ONLY a valid JSON object matching this schema (no markdown, no back
 }
 `;
 
-  const aiResult = await generateAIText(prompt);
+  const aiResult = await dispatchAITask({
+    taskType: TASK_TYPES.CONTENT_STRATEGY,
+    prompt,
+    format: "json",
+  });
   let parsed = null;
   try {
     parsed = cleanAndParseJSON(aiResult.text);

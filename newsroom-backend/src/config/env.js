@@ -35,6 +35,8 @@ const envSchema = z.object({
 
   AUDIO_STORAGE_PATH: z.string().default("storage/audio"),
 
+  ARTICLE_RETENTION_HOURS: z.coerce.number().positive().default(48),
+
   PEXELS_API_KEY: z.string().optional().default(""),
 
   PIXABAY_API_KEY: z.string().optional().default(""),

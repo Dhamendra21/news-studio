@@ -254,7 +254,7 @@ const updateTopicKeywords = async (topicId, keywords) => {
 
 // Recalculate statistics once for all affected topics.
 // This avoids running a full aggregation for every article.
-const updateTopicStatsBatch = async (topicIds) => {
+export const updateTopicStatsBatch = async (topicIds) => {
   const uniqueTopicIds = [
     ...new Map(
       topicIds.map((id) => [id.toString(), id])

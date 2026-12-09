@@ -5,7 +5,7 @@ import Article from "../articles/article.model.js";
 import Source from "../sources/source.model.js";
 import { collectAllActiveSources } from "../collector/collector.service.js";
 import { clusterUnassignedArticles } from "./topic-clustering.service.js";
-import { generateAIText } from "../ai/ai.service.js";
+import { dispatchAITask, TASK_TYPES } from "../ai/ai-gateway.service.js";
 
 const VALID_CATEGORIES = new Set([
   "GENERAL",
@@ -302,7 +302,11 @@ Respond ONLY with a single valid JSON object (no markdown):
 }
 `;
 
-      const aiRes = await generateAIText(prompt);
+      const aiRes = await dispatchAITask({
+        taskType: TASK_TYPES.NEWS_RESEARCH,
+        prompt,
+        format: "json",
+      });
       const parsed = cleanAndParseJSON(aiRes.text);
       const aiTopics = Array.isArray(parsed?.topics) ? parsed.topics : [];
 

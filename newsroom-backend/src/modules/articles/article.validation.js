@@ -38,3 +38,11 @@ export const articleQuerySchema = z.object({
 
   sort: z.enum(["newest", "oldest"]).default("newest"),
 });
+
+export const cleanupArticlesSchema = z.preprocess(
+  (val) => (val && typeof val === "object" ? val : {}),
+  z.object({
+    maxAgeHours: z.coerce.number().positive().max(24 * 365).optional(),
+    dryRun: z.coerce.boolean().optional().default(false),
+  })
+);

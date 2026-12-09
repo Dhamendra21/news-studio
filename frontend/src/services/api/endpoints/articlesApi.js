@@ -56,6 +56,21 @@ export const articlesApi = apiSlice.injectEndpoints({
         { type: "Article", id: articleId },
       ],
     }),
+
+    cleanupOldArticles: builder.mutation({
+      query: ({ maxAgeHours = 48, dryRun = false } = {}) => ({
+        url: "/articles/cleanup",
+        method: "POST",
+        body: { maxAgeHours, dryRun },
+      }),
+      invalidatesTags: (result, error, { dryRun } = {}) =>
+        dryRun
+          ? []
+          : [
+              { type: "Article", id: "LIST" },
+              { type: "ResearchTopics", id: "LIST" },
+            ],
+    }),
   }),
 });
 
@@ -64,4 +79,5 @@ export const {
   useGetArticleByIdQuery,
   useUpdateArticleStatusMutation,
   useSummarizeArticleMutation,
+  useCleanupOldArticlesMutation,
 } = articlesApi;

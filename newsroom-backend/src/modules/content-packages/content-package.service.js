@@ -5,7 +5,7 @@ import ResearchTopic from "../research/research-topic.model.js";
 import GenerationJob from "./generation-job.model.js";
 import { generateShortsScript } from "../script-generator/shorts-generator.service.js";
 import { generateLongFormScript } from "../script-generator/longform-generator.service.js";
-import { generateAIText } from "../ai/ai.service.js";
+import { dispatchAITask, TASK_TYPES } from "../ai/ai-gateway.service.js";
 
 export const generatePackageJob = async ({
   researchTopicId,
@@ -294,7 +294,11 @@ OUTPUT FORMAT (JSON ONLY):
 }
 `;
 
-  const aiResult = await generateAIText(prompt);
+  const aiResult = await dispatchAITask({
+    taskType: TASK_TYPES.CONTENT_FORMATTING,
+    prompt,
+    format: "json",
+  });
   let cleaned = aiResult.text.trim();
   if (cleaned.startsWith("```")) {
     cleaned = cleaned.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "");

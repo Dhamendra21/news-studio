@@ -1,7 +1,7 @@
 
 import mongoose from "mongoose";
 import Article from "../articles/article.model.js";
-import { generateAIText } from "./ai.service.js";
+import { dispatchAITask, TASK_TYPES } from "./ai-gateway.service.js";
 import { saveArticleMemory } from "../memory/article-memory.service.js";
 
 const RETENTION_MS = 24 * 60 * 60 * 1000;
@@ -61,14 +61,17 @@ ORIGINAL SOURCE:
 ${article.originalUrl}
 `;
 
-  const aiResult = await generateAIText(prompt);
+  const aiResult = await dispatchAITask({
+    taskType: TASK_TYPES.SHORT_SUMMARY,
+    prompt,
+  });
 
   const memoryResult = await saveArticleMemory(article._id, {
     summary: aiResult.text,
     rawContent: article.description || "",
     aiMetadata: {
-      provider: "gemini",
-      model: process.env.GEMINI_MODEL || "gemini-2.5-flash",
+      provider: aiResult.provider || "gemini",
+      model: aiResult.model || process.env.GEMINI_MODEL || "gemini-2.5-flash",
       generatedAt: new Date(),
     },
   });
@@ -84,6 +87,9 @@ ${article.originalUrl}
     generated: true,
     articleId: article._id,
     summary: aiResult.text,
+    provider: aiResult.provider,
+    model: aiResult.model,
+    routedBy: aiResult.routedBy,
     expiresAt,
     usage: aiResult.usage,
   };

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import crypto from "node:crypto";
-import { generateAIText } from "../ai/ai.service.js";
+import { dispatchAITask, TASK_TYPES } from "../ai/ai-gateway.service.js";
 
 // Strict Zod schema for validating Gemini scene output
 const scenePlannerOutputSchema = z.object({
@@ -130,7 +130,11 @@ Respond ONLY with a single valid JSON object strictly matching this schema:
     while (attempts < maxAttempts) {
       attempts++;
       try {
-        const aiResponse = await generateAIText(prompt);
+        const aiResponse = await dispatchAITask({
+          taskType: TASK_TYPES.CONTENT_STRATEGY,
+          prompt,
+          format: "json",
+        });
 
         const rawJson = cleanAndParseJSON(aiResponse.text);
         const validation = scenePlannerOutputSchema.safeParse(rawJson);

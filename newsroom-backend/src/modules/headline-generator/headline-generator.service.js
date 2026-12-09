@@ -1,4 +1,4 @@
-import { generateAIText } from "../ai/ai.service.js";
+import { dispatchAITask, TASK_TYPES } from "../ai/ai-gateway.service.js";
 
 const cleanAndParseJSON = (text) => {
   if (!text) return null;
@@ -54,7 +54,11 @@ Respond with ONLY a valid JSON object:
 }
 `;
 
-  const aiResult = await generateAIText(prompt);
+  const aiResult = await dispatchAITask({
+    taskType: TASK_TYPES.HEADLINE_GENERATION,
+    prompt,
+    format: "json",
+  });
   return cleanAndParseJSON(aiResult.text);
 };
 

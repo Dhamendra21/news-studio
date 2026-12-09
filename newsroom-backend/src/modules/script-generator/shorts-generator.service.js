@@ -1,4 +1,4 @@
-import { generateAIText } from "../ai/ai.service.js";
+import { dispatchAITask, TASK_TYPES } from "../ai/ai-gateway.service.js";
 
 const cleanAndParseJSON = (text) => {
   if (!text) return null;
@@ -120,7 +120,11 @@ Respond with ONLY a single valid JSON object strictly matching this schema (no m
 }
 `;
 
-  const aiResult = await generateAIText(prompt);
+  const aiResult = await dispatchAITask({
+    taskType: TASK_TYPES.SHORTS_SCRIPT_GENERATION,
+    prompt,
+    format: "json",
+  });
   return cleanAndParseJSON(aiResult.text);
 };
 

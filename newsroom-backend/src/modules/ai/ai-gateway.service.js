@@ -84,7 +84,8 @@ export const dispatchAITask = async ({
 
   // Primary cloud route: Gemini
   console.info(`[AI Gateway] Routing task ${taskType} to Gemini Cloud`);
-  const geminiResult = await generateAIText(prompt);
+  const effectivePrompt = systemPrompt ? `${systemPrompt}\n\n${prompt}` : prompt;
+  const geminiResult = await generateAIText(effectivePrompt);
   const latencyMs = Date.now() - startTime;
 
   const validatedOutput = aiOutputValidationSchema.parse({

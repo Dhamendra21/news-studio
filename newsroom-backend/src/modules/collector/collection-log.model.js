@@ -29,6 +29,11 @@ const collectionLogSchema = new mongoose.Schema(
       default: 0,
     },
 
+    skippedOldCount: {
+      type: Number,
+      default: 0,
+    },
+
     failedCount: {
       type: Number,
       default: 0,
